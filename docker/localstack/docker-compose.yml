@@ -1,6 +1,10 @@
 services:
   localstack:
-    image: localstack/localstack:3.7
+    # Community版として無認証で動く最終系統の4.x系に固定。
+    # `latest`は2026年以降カレンダーバージョニング(例: 2026.8.0)を指し、
+    # LOCALSTACK_AUTH_TOKENが無いとライセンスエラーで起動できないため使わないこと。
+    # (参照: .claude/skills/tfplan-loop-local/SKILL.md の「LocalStackイメージのバージョン選定について」)
+    image: localstack/localstack:4.14
     container_name: tfplan-loop-localstack
     ports:
       - "4566:4566" # edge port: 全サービスがここに集約される

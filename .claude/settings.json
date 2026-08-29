@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(terraform validate*)",
+      "Bash(terraform fmt -check *)",
+      "Bash(terraform fmt -recursive *)",
+      "Bash(terraform init*)",
+      "Bash(terraform plan*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(docker compose *)",
+      "Bash(docker ps*)"
+    ]
+  }
+}

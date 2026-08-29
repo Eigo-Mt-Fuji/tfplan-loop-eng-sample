@@ -19,10 +19,9 @@ variable "localstack_endpoint" {
   default     = "http://localhost:4566"
 }
 
-variable "bastion_ami" {
+variable "bastion_instance_id" {
   type        = string
-  description = "検証用踏み台EC2のAMI ID（LocalStackはAMIの実在チェックをしないため任意の値でよい）"
-  default     = "ami-0c55b159cbfafe1f0"
+  description = "監視対象の既存踏み台EC2インスタンスID。新規作成はせずdata sourceで参照する。ローカル検証時はLocalStack上に事前に同IDのインスタンスを用意すること"
 }
 
 variable "slack_webhook_url" {

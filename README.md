@@ -32,7 +32,7 @@ Slack Incoming Webhook
 ```
 infra/
 ├── envs/local/bastion-session-alert/   # ローカル検証環境（local backend + LocalStack向けprovider）
-└── modules/bastion-session-alert/      # 再利用可能なモジュール本体
+└── modules/ec2-login-notification/     # 再利用可能なモジュール本体
 lambda/ssm_session_notifier/            # Lambda関数のソース（Python, 標準ライブラリのみ）
 docker/localstack/docker-compose.yml    # LocalStackコンテナ定義
 .claude/skills/tfplan-loop-local/       # ループを回すためのSkill定義（本検証の本体）
@@ -45,15 +45,20 @@ docker/localstack/docker-compose.yml    # LocalStackコンテナ定義
 docker compose -f docker/localstack/docker-compose.yml up -d
 curl -s http://localhost:4566/_localstack/health | jq
 
-# 2. terraform実行（LocalStackをAWSの代わりに叩く）
+# 2. 踏み台EC2は新規作成せず既存参照なので、ローカル検証用に「既存インスタンス」を先に用意する
+BASTION_ID=$(aws --endpoint-url=http://localhost:4566 ec2 run-instances \
+  --image-id ami-0c55b159cbfafe1f0 --instance-type t3.micro --region ap-northeast-1 \
+  --query 'Instances[0].InstanceId' --output text)
+
+# 3. terraform実行（LocalStackをAWSの代わりに叩く）
 cd infra/envs/local/bastion-session-alert
 terraform init
 terraform fmt -check -recursive ../../..
 terraform validate
-terraform plan
+terraform plan -var="bastion_instance_id=$BASTION_ID"
 
-# 3. 後片付け
-terraform destroy -auto-approve
+# 4. 後片付け
+terraform destroy -auto-approve -var="bastion_instance_id=$BASTION_ID"
 cd -
 docker compose -f docker/localstack/docker-compose.yml down -v
 ```
