@@ -6,3 +6,4 @@ crash.log
 .build/
 docker/localstack/volume/
 tfplan.bin
+docker/localstack/.env

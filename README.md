@@ -38,6 +38,13 @@ docker/localstack/docker-compose.yml    # LocalStackコンテナ定義
 .claude/skills/tfplan-loop-local/       # ループを回すためのSkill定義（本検証の本体）
 ```
 
+## 事前準備（初回のみ）
+
+1. https://app.localstack.cloud でアカウント登録（非商用の個人検証ならHobby=無料プランでよい）
+2. https://app.localstack.cloud/workspace/auth-tokens でAuth Tokenを発行
+3. `docker/localstack/.env.example` を `docker/localstack/.env` にコピーし、`LOCALSTACK_AUTH_TOKEN`に値を設定
+   （`.env`はgitignore対象。値をコミットしたり会話・AIに貼り付けたりしないこと）
+
 ## クイックスタート
 
 ```bash

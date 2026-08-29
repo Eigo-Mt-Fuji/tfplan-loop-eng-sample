@@ -1,13 +1,18 @@
 services:
   localstack:
-    # Community版として無認証で動く最終系統の4.x系に固定。
-    # `latest`は2026年以降カレンダーバージョニング(例: 2026.8.0)を指し、
-    # LOCALSTACK_AUTH_TOKENが無いとライセンスエラーで起動できないため使わないこと。
+    # 2026-03-23以降、無認証のCommunityイメージは廃止され、統一イメージ+アカウント登録+
+    # Auth Tokenが正式な利用方法になった（旧community/4.x系に留まるのはルール逸脱のため不可）。
+    # 具体的なバージョンタグに固定し、`latest`は使わない（更新時は意図して切り替える）。
     # (参照: .claude/skills/tfplan-loop-local/SKILL.md の「LocalStackイメージのバージョン選定について」)
-    image: localstack/localstack:4.14
+    image: localstack/localstack:2026.8.0
     container_name: tfplan-loop-localstack
     ports:
       - "4566:4566" # edge port: 全サービスがここに集約される
+    # LOCALSTACK_AUTH_TOKENはこのファイルではなく .env (gitignore対象) から読み込む。
+    # 事前に .env.example を .env にコピーし、値を設定しておくこと。
+    # AI(Claude Code)は .env の中身を読んだり会話に貼ったりしないこと。
+    env_file:
+      - .env
     environment:
       # 明示しなくても最近のLocalStackはAPI呼び出しから自動でサービスを起動するが、
       # 今回のterraformが使うサービスを明記しておくことで起動ログを追いやすくする
