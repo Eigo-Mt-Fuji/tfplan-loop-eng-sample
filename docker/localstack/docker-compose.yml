@@ -1,0 +1,14 @@
+services:
+  localstack:
+    image: localstack/localstack:3.7
+    container_name: tfplan-loop-localstack
+    ports:
+      - "4566:4566" # edge port: 全サービスがここに集約される
+    environment:
+      # 明示しなくても最近のLocalStackはAPI呼び出しから自動でサービスを起動するが、
+      # 今回のterraformが使うサービスを明記しておくことで起動ログを追いやすくする
+      - SERVICES=ec2,lambda,events,iam,logs,sts,cloudwatch,secretsmanager
+      - DEBUG=0
+    volumes:
+      - "./volume:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
