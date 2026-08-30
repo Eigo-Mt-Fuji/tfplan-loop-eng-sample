@@ -17,7 +17,9 @@ Docker上のLocalStackを相手に検証するためのスキル。実AWSアカ�
 
 - **4-2の調査（provider/terraformのバージョン対応状況の確認）** はA（`researcher`）に委ねられる。
   ただしコード変更（バージョン制約の書き換え）自体はC側の作業であり、researcherは調査結果をテキストで返すだけ
-- **ステップ2〜4の実際のコード修正・plan/apply実行** はC（`implementer`）の作業範囲
+- **ステップ2〜4の実際のコード修正・plan/apply実行** はC（`implementer`）の作業範囲。
+  リソースタイプ/属性名を推測で直さず、`implementer`に渡している`mcp__terraform__*`
+  （terraform-mcp-server、Terraform Registryのリソース定義を参照する専用ツール）で定義を確認してから修正する
 - 新しいトリアージ方針・分類基準自体を見直すような設計変更はB（`designer`）に委ねてよい
 - **pushは引き続き人間が手動で行う（D）。** このスキル・`implementer`のいずれにもpush権限を渡さない
   （`.claude/settings.json`で`Bash(git push*)`を拒否済み）

@@ -44,6 +44,14 @@ docker/localstack/docker-compose.yml    # LocalStackコンテナ定義
 2. https://app.localstack.cloud/workspace/auth-tokens でAuth Tokenを発行
 3. `docker/localstack/.env.example` を `docker/localstack/.env` にコピーし、`LOCALSTACK_AUTH_TOKEN`に値を設定
    （`.env`はgitignore対象。値をコミットしたり会話・AIに貼り付けたりしないこと）
+4. terraform-mcp-server（Terraform Registryのリソース定義を参照するMCPサーバ）を起動し、Claude Codeに登録する
+   （認証不要。マシン単位のセットアップなので`.mcp.json`には含めず、`claude mcp add`の`user`スコープで登録する）:
+   ```bash
+   docker run -d --name terraform-mcp-server -p 8080:8080 --restart unless-stopped \
+     -e TRANSPORT_MODE=streamable-http -e TRANSPORT_HOST=0.0.0.0 hashicorp/terraform-mcp-server
+   claude mcp add --scope user --transport http terraform http://localhost:8080/mcp
+   ```
+   `implementer`ロール（`.claude/agents/implementer.md`）がコード修正時にこれ（`mcp__terraform__*`）を使う。
 
 ## クイックスタート
 
