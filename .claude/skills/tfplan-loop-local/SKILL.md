@@ -10,6 +10,18 @@ Docker上のLocalStackを相手に検証するためのスキル。実AWSアカ�
 
 実AWS/実GitLab CIに対するループは別スキル `tfplan-loop` を使う（このスキルの対象外）。
 
+## エージェント役割分離との対応
+
+このループをマルチエージェントで回す場合の役割分担は `docs/design/agent-role-separation.md` を参照。
+このスキル内の工程との対応目安は次の通り（厳密な1:1対応ではなく目安）:
+
+- **4-2の調査（provider/terraformのバージョン対応状況の確認）** はA（`researcher`）に委ねられる。
+  ただしコード変更（バージョン制約の書き換え）自体はC側の作業であり、researcherは調査結果をテキストで返すだけ
+- **ステップ2〜4の実際のコード修正・plan/apply実行** はC（`implementer`）の作業範囲
+- 新しいトリアージ方針・分類基準自体を見直すような設計変更はB（`designer`）に委ねてよい
+- **pushは引き続き人間が手動で行う（D）。** このスキル・`implementer`のいずれにもpush権限を渡さない
+  （`.claude/settings.json`で`Bash(git push*)`を拒否済み）
+
 ## 前提定数（このリポジトリ固有）
 
 - LocalStackコンテナ定義: `docker/localstack/docker-compose.yml`（edgeポート `4566`）
